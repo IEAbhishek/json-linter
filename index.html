@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Linter & Beautifier</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="header-icon">🔧</div>
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">JSON Linter & Beautifier</h1>
+            <p class="text-gray-600 text-base">Validate and format your JSON with ease</p>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="feature-cards">
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3 class="font-bold text-gray-800 mb-1 text-sm">Validate JSON</h3>
+                <p class="text-gray-600 text-xs">Check syntax and structure</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3 class="font-bold text-gray-800 mb-1 text-sm">Beautify JSON</h3>
+                <p class="text-gray-600 text-xs">Format with indentation</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3 class="font-bold text-gray-800 mb-1 text-sm">Fast Processing</h3>
+                <p class="text-gray-600 text-xs">Instant results</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Input Section -->
+            <div class="input-section">
+                <label for="jsonInput" class="block text-gray-700 text-base font-semibold mb-3">
+                    📝 Enter your JSON here:
+                </label>
+                
+                <div class="textarea-container">
+                    <textarea id="jsonInput" 
+                              class="textarea"
+                              placeholder='Paste your JSON here (e.g., {"name": "Alice", "age": 30, "isStudent": false})'
+                              spellcheck="false"></textarea>
+                </div>
+                
+                <!-- Sample Buttons -->
+                <div class="sample-buttons">
+                    <button class="sample-button" onclick="loadSample('simple')">Simple Object</button>
+                    <button class="sample-button" onclick="loadSample('nested')">Nested Object</button>
+                    <button class="sample-button" onclick="loadSample('array')">Array Example</button>
+                    <button class="sample-button" onclick="loadSample('complex')">Complex JSON</button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button id="lintButton" class="action-button">
+                    <span id="lintButtonText">🔍 Validate JSON</span>
+                    <span id="lintButtonLoading" class="loading hidden"></span>
+                </button>
+                <button id="beautifyButton" class="action-button success">
+                    <span id="beautifyButtonText">✨ Beautify JSON</span>
+                    <span id="beautifyButtonLoading" class="loading hidden"></span>
+                </button>
+                <button id="clearButton" class="action-button warning">
+                    🗑️ Clear All
+                </button>
+                <button id="copyButton" class="action-button" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+                    📋 Copy Result
+                </button>
+                <button id="downloadButton" class="action-button" style="background: linear-gradient(135deg, #059669 0%, #047857 100%);">
+                    💾 Download JSON
+                </button>
+            </div>
+
+            <!-- Result Display Area -->
+            <div id="result" class="result-area info">
+                <div class="result-message">Enter JSON text and click a button to get started! 🚀</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html> 
